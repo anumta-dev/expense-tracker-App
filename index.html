@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>expense-tracker App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Expense Tracker App</h1>
+    </header>
+    <main>
+      <section id="balance">
+        <h2>Your Balance</h2>
+        <p id="balance-amount">$0.00</p>
+      </section>
+      <section id="profit">
+        <div class="income">
+          <h3>income</h3>
+          <p id="total-income">$0.00</p>
+        </div>
+        <div class="expense">
+          <h3>expense</h3>
+          <p id="total-expense">$0.00</p>
+        </div>
+      </section>
+      <section id="history">
+        <h2>History</h2>
+        <ul id="transaction-list"></ul>
+      </section>
+      <section id="transaction">
+        <h2>Add Transaction</h2>
+        <form>
+          <label for="name">Transaction name</label>
+          <input type="text" id="name" placeholder="e.g.salary,rent..."/>
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" placeholder="e.g. -500 or +3000" />
+          <label for="category">Category</label>
+<select id="category">
+    <option value="💰 Salary">💰 Salary</option>
+<option value="🍔 Food">🍔 Food</option>
+<option value="🏠 Rent">🏠 Rent</option>
+<option value="🚗 Transport">🚗 Transport</option>
+<option value="🛍️ Shopping">🛍️ Shopping</option>
+<option value="📦 Other">📦 Other</option>
+
+
+</select>
+          <button type="button" id="add-btn">Add Transaction</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
