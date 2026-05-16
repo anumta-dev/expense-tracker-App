@@ -1,6 +1,5 @@
 const balanceEl = document.getElementById("balance-amount");
 const totalIncome = document.getElementById("total-income");
-const category = document.getElementById("category");
 const totalExpense = document.getElementById("total-expense");
 const transList = document.getElementById("transaction-list");
 const input = document.getElementById("name");
@@ -27,16 +26,14 @@ function addTransaction() {
         year: "numeric",
         month: "short",
         day: "numeric"
-    }),
-     category: category.value
-  };
-  transactions.push(transObj);
+    })
+     };
+  transactions.push(transObj); 
   idCounter++;
   localStorage.setItem("transactions", JSON.stringify(transactions));
   input.value = "";
   amount.value = "";
-  category.value = "💰 Salary";
-
+  
   updateDOM();
   updateSummary();
 }
@@ -60,7 +57,6 @@ function updateDOM() {
       }
       li.innerHTML = `
         <span class="trans-name">${transaction.name}</span>
-        <span class="trans-category">${transaction.category || "Others"}</span>
         <span class="trans-date">${transaction.date}</span>
             <span class="trans-amount">${transaction.amount > 0 ? "+" : ""}${transaction.amount}</span>
     <button class="delete-btn" data-id="${transaction.id}">✕</button>
@@ -84,14 +80,11 @@ function updateSummary() {
 }
 transList.addEventListener("click", (e) => {
   if (e.target.classList.contains("delete-btn")) {
-            console.log("delete clicked"); // does this appear?
-        console.log("taskId:", e.target.dataset.id); // what id?
-        console.log("transactions before:", transactions.length);
+
 
     let taskId = Number(e.target.dataset.id);
     // reassign the filtered array
     transactions = transactions.filter((t) => t.id !== taskId);
-            console.log("transactions after:", transactions.length); // did it change?
 
     updateDOM();
     updateSummary();
